@@ -113,7 +113,8 @@ The engine is responsible for coordinating the activity of the other ``actors'' 
 
 Finally, lets have a look at the event handler:
 
-``` if(CS_EV_IS_TYPE(ev, et[0])){
+```c
+if(CS_EV_IS_TYPE(ev, et[0])){
 
 cs_eh_status ev_handler(cs_event_t *ev, cs_event_manager_t *evm){
   //the sequence of events is T0->T2
@@ -144,7 +145,7 @@ cs_eh_status ev_handler(cs_event_t *ev, cs_event_manager_t *evm){
 } 
 ```
 
-An event handler must return a specific exit status ({{{cs_eh_status}}}),  {{{CS_EH_NORMAL}}} or {{{CS_EH_ERROR}}}. It takes two arguments, the event itself and the pointer to the event manager. 
+An event handler must return a specific exit status (cs_eh_status),  {{{CS_EH_NORMAL}}} or {{{CS_EH_ERROR}}}. It takes two arguments, the event itself and the pointer to the event manager. 
 
 The pointer to the event manager is useful within the handler to retrieve some context information, as the pointer to the clock, e.g. by {{{CS_EVM_TIMER(evm)}}}.
 
